@@ -6,7 +6,7 @@ This is a learning project, not a race to finish. Build one step → check its "
 
 ## Progress
 - [x] 0. Clean up the starter
-- [ ] 1. Understand the API and define types
+- [x] 1. Understand the API and define types
 - [ ] 2. Developer search and profile
 - [ ] 3. Loading, errors and retry
 - [ ] 4. Repository list and pagination
