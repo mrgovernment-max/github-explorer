@@ -5,7 +5,7 @@ The goal is to build a public GitHub profile and repository explorer, while lear
 This is a learning project, not a race to finish. Build one step → check its "Done when" → record decisions or problems in [NOTES.md](../NOTES.md) → commit → move on. Do not start a later step until the current one works. Read documentation and inspect API responses before implementing unfamiliar features.
 
 ## Progress
-- [ ] 0. Clean up the starter
+- [x] 0. Clean up the starter
 - [ ] 1. Understand the API and define types
 - [ ] 2. Developer search and profile
 - [ ] 3. Loading, errors and retry
