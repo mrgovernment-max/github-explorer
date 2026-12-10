@@ -26,7 +26,7 @@ This is a learning project, not a race to finish. Build one step → check its "
 - Keep the layout simple until the functionality works. Use your own design.
 
 ## API reference
-Base URL: https://api.github.com
+Base URL: https://api.github.com/users/
 
 | Request | Purpose |
 | --- | --- |
