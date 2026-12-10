@@ -9,6 +9,7 @@ export default function DeveloperProfile(){
     const [user , setUser]  = useState<GitHubUser | null>(null)
     const [loading , setLoading]  = useState<boolean>(false)
     const [error , setError]  = useState<boolean>(false)
+    const [errorMsg , setErrorMsg]  = useState<string>('')
     // login: the username to look up; Initially set to mine
     const [login , setLogin]  = useState<string>('mrgovernment-max')
     
@@ -31,6 +32,11 @@ export default function DeveloperProfile(){
         catch (err){
         console.log(err)
         setError(true)
+        console.log(err)
+        setError(true)
+    if (err instanceof Error) {
+        setErrorMsg(err.message)
+    }
         }
 
         // Runs on success and failure, so the loader always goes away
@@ -62,7 +68,7 @@ export default function DeveloperProfile(){
         <>
         <Searchbar setLogin = {setLogin}/>
         <div className="error">
-        <p>Could not find user</p>
+        <p>{errorMsg}</p>
     </div>
     </>
     )
