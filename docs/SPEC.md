@@ -7,7 +7,7 @@ This is a learning project, not a race to finish. Build one step → check its "
 ## Progress
 - [x] 0. Clean up the starter
 - [x] 1. Understand the API and define types
-- [x] 2. Developer search and profile
+- [ ] 2. Developer search and profile
 - [ ] 3. Loading, errors and retry
 - [ ] 4. Repository list and pagination
 - [ ] 5. Filter and sort
@@ -55,23 +55,31 @@ Open a real profile response (try octocat) and that user's repos response. Compa
 **Done when:** you can explain how each response is shaped, how to access nested fields, why some values can be null, and the types compile. Record any unfamiliar fields in NOTES.md.
 
 ## 2. Developer search and profile
-- SearchBar: a labelled form with a controlled input. Search only on submit; trim spaces, handle case and ignore empty input.
-- DeveloperProfile: receives typed developer data and displays avatar, username, display name, bio, followers, following and public repository count; handle missing optional display fields gracefully.
-- Create a small src/services/github.ts module and put the first API request there. Keep rendering out of the service and fetching out of presentational components.
-- Decide which component owns the selected developer and pass data/callbacks through props. Keep the search bar available after a successful search.
+- [ ] SearchBar: a labelled form with a controlled input. Search only on submit; trim spaces, handle case and ignore empty input.
+- [x] DeveloperProfile: receives typed developer data and displays avatar, username, display name, bio, followers, following and public repository count; handle missing optional display fields gracefully.
+- [x] Create a small src/services/github.ts module and put the first API request there. Keep rendering out of the service and fetching out of presentational components.
+- [x] Decide which component owns the selected developer and pass data/callbacks through props. Keep the search bar available after a successful search.
 
 **Done when:** searching octocat or another known user displays the correct profile; searching another user replaces the old profile; pressing Enter works and the page does not reload. No request on empty input. Record why you chose where state and fetching live.
 
 ## 3. Loading, errors and retry
 Improve the search without adding new features. Show a loading message for an active request, distinguish an unknown username (404) from a network/server failure, and show a helpful rate-limit error when GitHub indicates the limit is exhausted (403 or 429 as appropriate). Check HTTP status before parsing the success response. Provide a retry of the failed search; do not automatically loop on failures. Clear stale errors on a new valid search; do not display an old profile as the new result. Prevent multiple overlapping searches or ensure an older response cannot replace a newer one.
 
+- [x] Loading message for an active request
+- [x] Unknown username (404) shown differently from a network/server failure
+- [ ] Helpful rate-limit error for 403/429
+- [x] HTTP status checked before parsing the response
+- [ ] Retry of the failed search
+- [x] Stale errors cleared on a new search; old profile not shown as the new result
+- [ ] Overlapping searches prevented / older response can't replace a newer one
+
 **Done when:** loading, success, unknown username, retry and network failure can all be demonstrated. Test offline or with a temporary mocked failure. Record why fetch alone does not catch HTTP errors.
 
 ## 4. Repository list and pagination
-- After a successful developer search, request their public repositories in pages of 10.
-- RepositoryList displays the collection; RepositoryCard accepts one typed repository and displays name, description, language, stars, forks and last updated date. Do not fetch each repository again for the card.
-- Previous/Next controls with current page number. Inspect the pagination Link response header; use the presence or absence of a next link to decide when the last page is reached (even when the last page is full).
-- Reset page to 1 when changing developer. Keep repository loading/errors independent of the profile. Include a friendly empty-list state.
+- [ ] After a successful developer search, request their public repositories in pages of 10.
+- [ ] RepositoryList displays the collection; RepositoryCard accepts one typed repository and displays name, description, language, stars, forks and last updated date. Do not fetch each repository again for the card.
+- [ ] Previous/Next controls with current page number. Inspect the pagination Link response header; use the presence or absence of a next link to decide when the last page is reached (even when the last page is full).
+- [ ] Reset page to 1 when changing developer. Keep repository loading/errors independent of the profile. Include a friendly empty-list state.
 
 **Done when:** a developer with many repositories can page forward and back; controls disable at both ends and while paging; changing users does not keep the old user's page or repositories. A user with no public repos displays an empty state. Count the requests in DevTools and record why the card does not fetch.
 
