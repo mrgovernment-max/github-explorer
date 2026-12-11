@@ -18,7 +18,7 @@ export type RepositoryOwner = {
 }
 
 // One repository: used for both list cards and the repository detail page.
-// GET /repos/{owner}/{repo}
+//https://api.github.com/repos/facebook/react
 export type Repository = {
     id: number                 // Stable ID for keys and favourites
     name: string

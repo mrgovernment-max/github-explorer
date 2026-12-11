@@ -1,52 +1,64 @@
-import Getuser from "../services/github"
+import {getUser, getRepos} from "../services/github"
 import { useEffect,useState } from "react"
-import type {GitHubUser} from '../types'
+import type {GitHubUser , RepositoryListResponse} from '../types'
 import Searchbar from "./Searchbar"
+import RepositoryCardLists from "./RepositoryCardLists"
+import RepositoryCard from "./RepositoryCard"
+
 // Shows a GitHub user's profile, with a search bar to look up another user
 export default function DeveloperProfile(){
      
     // user: the fetched profile (null until the first fetch finishes)
     const [user , setUser]  = useState<GitHubUser | null>(null)
+    const [repos , setRepos]  = useState<RepositoryListResponse | null>(null)
     const [loading , setLoading]  = useState<boolean>(false)
     const [error , setError]  = useState<boolean>(false)
-    const [errorMsg , setErrorMsg]  = useState<string>('')
+    const [errorMessage , setErrorMessage]  = useState<string>('')
     // login: the username to look up; Initially set to mine
     const [login , setLogin]  = useState<string>('mrgovernment-max')
+    const [showRepos , setShowRepos]  = useState<boolean>(false)
+
+    // Name of the repo opened in the details view; '' means none is open
+    const [selectedRepoName , setSelectedRepoName]  = useState<string>('')
     
-    // Fetch the profile again every time login changes
+    // Fetch the profile and repos again every time login changes
     useEffect(()=>{
-    async function GetGithubUser(){
+    async function loadProfile(){
 
         // Clear any old error and show the loader before fetching
         setError(false)
         setLoading(true)
 
       try{
-        const data = await Getuser(login)
-        if (data) {
-        setUser(data)
-        }
+        const profile = await getUser(login)
+        const userRepos = await getRepos(login)
+    
+        if (profile && userRepos) {
+        setUser(profile)
+        setRepos(userRepos)
+
+    }
+       
         }
 
         // Fetch failed (e.g. user not found): show the error state
         catch (err){
         console.log(err)
         setError(true)
-        console.log(err)
-        setError(true)
     if (err instanceof Error) {
-        setErrorMsg(err.message)
+        setErrorMessage(err.message)
     }
         }
 
         // Runs on success and failure, so the loader always goes away
         finally{
             setLoading(false)
+            
 
         }
 
     }
-    GetGithubUser()
+    loadProfile()
     
   },[login])
 
@@ -68,12 +80,30 @@ export default function DeveloperProfile(){
         <>
         <Searchbar setLogin = {setLogin}/>
         <div className="error">
-        <p>{errorMsg}</p>
+        <p>{errorMessage}</p>
     </div>
     </>
     )
   }
 
+    // Pick the view: repo details, then repo list, then the profile card
+    if(selectedRepoName !== ''){
+        // Find the clicked repo in the list we already have, so no extra fetch is needed
+        const selectedRepo = repos?.find(repo => repo.name === selectedRepoName) ?? null
+       return(
+         <RepositoryCard setSelectedRepoName = {setSelectedRepoName} repo={selectedRepo} />
+       )
+    }
+
+
+     if(showRepos){
+        
+  return(
+    <RepositoryCardLists setSelectedRepoName = {setSelectedRepoName} repos = {repos} setShowRepos = {setShowRepos}/>
+  )
+  }
+
+ 
     // Loaded: show the profile card
     return(
      <>
@@ -99,6 +129,7 @@ export default function DeveloperProfile(){
 
         <div className="visit">
             <p>Visit <a target="_blank" href={`https://github.com/${user?.login}`}>{user?.login}</a> </p>
+            <button className="viewrepos" onClick={()=>setShowRepos(true)}>View Repos</button>
         </div>
 
      </div>
